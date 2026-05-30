@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: strange-darwin-5c45fa4a6c-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: strange-darwin-5c45fa4a6c
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

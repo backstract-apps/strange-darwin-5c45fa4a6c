@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: strange-darwin-5c45fa4a6c-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-5712c6-coll-babdd07cae2a43658f8346cbed1c0a4e/ # e.g. /infallible-naveen-... strange-darwin-5c45fa4a6c/
+  scaleTargetRef:
+    name: strange-darwin-5c45fa4a6c-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: strange-darwin-5c45fa4a6c-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
